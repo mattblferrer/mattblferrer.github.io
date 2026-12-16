@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt Ferrer, projects</title>
+<meta name="description" content="Projects by Matt Ferrer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+  /* Draft for review. Palette: solder mask, copper, silkscreen on a datasheet page. */
+  :root {
+    --mask: #0E4A36;      /* PCB solder mask green */
+    --mask-deep: #08321F;
+    --copper: #C27A34;    /* exposed copper pads */
+    --trace: #3E7F63;     /* traces under mask */
+    --silk: #F3F6F2;      /* silkscreen white */
+    --paper: #FBFCFA;     /* datasheet page */
+    --ink: #17211D;
+    --ink-soft: #4B5A53;
+    --rule: #D6DFD9;
+    --display: "Archivo", system-ui, sans-serif;
+    --body: "Literata", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.7 var(--body);
+  }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--copper); }
+  :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- Hero: a board ---------- */
+  .board {
+    position: relative;
+    overflow: hidden;
+    background: var(--mask);
+    color: var(--silk);
+    padding: 5.5rem 0 4.5rem;
+  }
+  .board svg.traces {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .traces path { fill: none; stroke: var(--trace); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .traces circle { fill: var(--copper); }
+  .board .wrap { position: relative; }
+  h1 {
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(3rem, 11vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .pads { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; margin: 2.25rem 0 0; }
+  .pads a {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.55rem 1rem 0.55rem 0.7rem;
+    border: 2px solid var(--copper);
+    border-radius: 999px;
+    color: var(--silk);
+    text-decoration: none;
+    font: 600 0.95rem/1 var(--display);
+  }
+  .pads a::before {
+    content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%;
+    background: var(--mask-deep); box-shadow: 0 0 0 3px var(--copper);
+  }
+  .pads a:hover { background: var(--copper); color: var(--mask-deep); }
+
+  /* ---------- Sections ---------- */
+  section.wrap { padding: 5rem 1.5rem 1rem; }
+  h2 {
+    font-family: var(--display);
+    font-stretch: 110%;
+    font-weight: 750;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.1;
+    margin: 0 0 0.5rem;
+  }
+  .section-note { color: var(--ink-soft); margin: 0 0 2.5rem; max-width: 40rem; }
+
+  /* Projects read like datasheet entries, not cards */
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.25rem 3rem;
+    padding: 2.25rem 0;
+    border-top: 2px solid var(--ink);
+  }
+  .project:last-of-type { border-bottom: 2px solid var(--ink); }
+  .project h3 {
+    font: 750 1.6rem/1.15 var(--display);
+    font-stretch: 100%;
+    margin: 0 0 0.75rem;
+  }
+  .project p { margin: 0 0 1rem; max-width: 38rem; }
+  .project .links { display: flex; gap: 1.25rem; flex-wrap: wrap; font: 600 0.95rem/1.4 var(--display); }
+  .spec { width: 100%; border-collapse: collapse; font: 400 0.95rem/1.45 var(--display); align-self: start; }
+  .spec th, .spec td { text-align: left; vertical-align: top; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  .spec th { width: 7.5rem; font-weight: 600; color: var(--ink-soft); padding-right: 1rem; }
+  .spec tr:first-child th, .spec tr:first-child td { padding-top: 0.2rem; }
+
+  .more { list-style: none; padding: 0; margin: 0; columns: 2 18rem; column-gap: 3rem; }
+  .more li { break-inside: avoid; margin: 0 0 1rem; }
+  .more a { font: 650 1.05rem/1.3 var(--display); }
+  .more span { display: block; color: var(--ink-soft); font-size: 0.95rem; }
+
+  footer {
+    margin-top: 5rem;
+    background: var(--mask-deep);
+    color: var(--silk);
+    padding: 3rem 0;
+  }
+  footer h2 { color: var(--silk); }
+  footer p { max-width: 36rem; }
+  footer .pads { margin-top: 1.5rem; }
+
+  /* One moment of motion: traces get drawn when the page opens */
+  @media (prefers-reduced-motion: no-preference) {
+    .traces path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 1.8s ease-out 0.2s forwards; }
+    .traces circle { opacity: 0; animation: land 0.3s ease-out 1.6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes land { to { opacity: 1; } }
+  }
+
+  @media (max-width: 760px) {
+    .board { padding: 4rem 0 3.5rem; }
+    .project { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="board">
+  <svg class="traces" viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path d="M1210 60 H980 L940 100 V210 L900 250 H760"/>
+    <path d="M1210 140 H1060 L1020 180 V330 L980 370 H820"/>
+    <path d="M1210 300 H1120 L1090 330 V440 L1060 470 H900 L870 500 V530"/>
+    <path d="M700 -10 V40 L740 80 H860 L890 110 V160"/>
+    <circle cx="760" cy="250" r="9"/>
+    <circle cx="820" cy="370" r="9"/>
+    <circle cx="890" cy="160" r="9"/>
+  </svg>
+  <div class="wrap">
+    <h1>Matt<br>Ferrer</h1>
+    <ul class="pads">
+      <li><a href="https://github.com/mattblferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mattblferrer/">LinkedIn</a></li>
+      <li><a href="https://codeforces.com/profile/mattferrer">Codeforces</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section id="projects" class="wrap" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+    <p class="section-note">Each one links to its source code.</p>
+
+    <article class="project">
+      <div>
+        <h3>CodeCompass</h3>
+        <p>Tracks coding-interview practice by pattern, such as two pointers or graph traversal. After each problem you log how it went, and it shows how well you know each pattern, reminds you to review before you forget, and suggests up to five problems to do next, each with the reason it was picked.</p>
+        <div class="links"><a href="https://github.com/mattblferrer/code-compass">Source code</a></div>
+      </div>
+      <table class="spec">
+        <tr><th scope="row">Built with</th><td>Python, Flask, SQLite, Vercel</td></tr>
+        <tr><th scope="row">Catalog</th><td>Over 2,000 problems from LeetCode, Codeforces, CSES, AtCoder and more</td></tr>
+        <tr><th scope="row">Also</th><td>Syncs submissions from Codeforces, AtCoder and LeetCode; tests run on every push</td></tr>
+      </table>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Water?</h3>
+        <p>An automatic water intake tracker. A load cell and an ESP32 sit in a 3D-printed attachment under a water bottle and send weight changes to a phone-friendly web app, where you can log drinks and see hydration trends. Built with Jonathan Bernardo for ENGG 38, Software Development.</p>
+        <div class="links"><a href="https://mattblferrer.github.io/water/">Live site</a><a href="https://github.com/mattblferrer/water">Source code</a></div>
+      </div>
+      <table class="spec">
+        <tr><th scope="row">Hardware</th><td>ESP32, load cell, 3D-printed bottle attachment</td></tr>
+        <tr><th scope="row">Software</th><td>HTML, CSS, JavaScript web app; Arduino firmware</td></tr>
+        <tr><th scope="row">Results</th><td>0.58% average measurement error; 4.4 out of 5 user satisfaction</td></tr>
+      </table>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>SlotSight</h3>
+        <p>A parking occupancy dashboard for one fixed camera and one lot. It marks each slot you draw as occupied, vacant or unknown from photos, recorded video or a live camera, shows the lot on a live map, and exports the history as CSV or Excel.</p>
+        <div class="links"><a href="https://github.com/mattblferrer/slotsight">Source code</a></div>
+      </div>
+      <table class="spec">
+        <tr><th scope="row">Built with</th><td>Python, Flask, OpenCV</td></tr>
+        <tr><th scope="row">Detection</th><td>Choice of YOLO11, YOLO26, RT-DETRv2, RF-DETR or YOLOX, switchable in the app</td></tr>
+      </table>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Backtest Dashboard</h3>
+        <p>A Streamlit tool for comparing long-term ETF allocations, including leveraged and inverse funds, under rising monthly contributions and custom rebalancing rules such as buy-only. It runs rolling 20- and 30-year windows and Monte Carlo futures built from real past months.</p>
+        <div class="links"><a href="https://github.com/mattblferrer/backtest-dashboard">Source code</a></div>
+      </div>
+      <table class="spec">
+        <tr><th scope="row">Built with</th><td>Python, Streamlit, pandas</td></tr>
+        <tr><th scope="row">Data</th><td>22 funds with history extended by proxies; Yahoo Finance, Ken French library, FRED</td></tr>
+      </table>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Fish Stress Model</h3>
+        <p>Records underwater sound with piezo-disc hydrophones on ESP32 boards, in 10-second clips saved to SD cards, and classifies the clips with a PyTorch audio model. Built with Carlson Casenas for ENGG 199.</p>
+        <div class="links"><a href="https://github.com/mattblferrer/fish-stress-model">Source code</a></div>
+      </div>
+      <table class="spec">
+        <tr><th scope="row">Hardware</th><td>6 piezo hydrophones, 2 ESP32 boards, microSD modules</td></tr>
+        <tr><th scope="row">Model</th><td>PyTorch and torchaudio classifier</td></tr>
+      </table>
+    </article>
+  </section>
+
+  <section id="more" class="wrap" aria-labelledby="more-h">
+    <h2 id="more-h">More on GitHub</h2>
+    <ul class="more" style="margin-top:2rem">
+      <li><a href="https://github.com/mattblferrer/wordle-portable">Wordle Portable</a><span>Wordle on an ESP32, with the full valid-word list fit into the board's memory</span></li>
+      <li><a href="https://github.com/mattblferrer/battleship">Battleship</a><span>Arduino hardware game with a Processing interface</span></li>
+      <li><a href="https://github.com/mattblferrer/calculator">Calculator</a><span>An early scientific calculator project</span></li>
+      <li><a href="https://github.com/mattblferrer/encryption">Encryption</a><span>An early encryption project</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>Find me on LinkedIn or GitHub.</p>
+    <ul class="pads">
+      <li><a href="https://www.linkedin.com/in/mattblferrer/">LinkedIn</a></li>
+      <li><a href="https://github.com/mattblferrer">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
